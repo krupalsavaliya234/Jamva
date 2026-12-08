@@ -1,0 +1,4 @@
+#!/bin/sh
+node scripts/git-guard.mjs check-branch
+node scripts/git-guard.mjs check-staged
+node scripts/git-guard.mjs check-commit-msg "$1"

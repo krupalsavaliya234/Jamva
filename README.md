@@ -93,9 +93,20 @@ From the repository root:
 - `npm run format` — Format code with Prettier across `frontend/` and `backend/`
 - `npm run format:check` — Check Prettier formatting across `frontend/` and `backend/`
 - `npm run prisma:generate` — Generate Prisma Client in `backend/`
+- `npm run test:e2e` — Run Playwright E2E tests (Chromium Desktop, Tablet, Mobile)
+- `npm run test:e2e:all` — Run all Playwright browser projects
+- `npm run hooks:install` — Enable local `.githooks/` Git guards
+- `npm run git:push` — Run quality/E2E checks and safely push current feature branch
+- `npm run pr:prepare` — Prepare Pull Request details using `.github/PULL_REQUEST_TEMPLATE.md`
 
 From `backend/`:
 
 - `npm run prisma:validate` — Validate `prisma/schema.prisma`
 - `npm run prisma:migrate:dev` — Run Prisma migrations against PostgreSQL
+- `npm run prisma:migrate:deploy` — Apply Prisma migrations in CI/test environments
+- `npm run prisma:seed:test` — Verify & seed isolated `*_test` database
 - `npm run prisma:studio` — Open Prisma Studio
+
+## Engineering Workflow & Testing
+
+See [docs/ENGINEERING_WORKFLOW.md](docs/ENGINEERING_WORKFLOW.md) for the mandatory Git commit, safe feature-branch push, Pull Request, Playwright E2E, isolated PostgreSQL test database, and GitHub Actions CI workflow rules.

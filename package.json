@@ -11,6 +11,11 @@
     "lint": "npm --prefix frontend run lint && npm --prefix backend run lint",
     "format": "npm --prefix frontend run format && npm --prefix backend run format",
     "format:check": "npm --prefix frontend run format:check && npm --prefix backend run format:check",
-    "prisma:generate": "npm --prefix backend run prisma:generate"
+    "prisma:generate": "npm --prefix backend run prisma:generate",
+    "test:e2e": "npm --prefix frontend run test:e2e",
+    "test:e2e:all": "npm --prefix frontend run test:e2e:all",
+    "hooks:install": "git config --local core.hooksPath .githooks",
+    "git:push": "node scripts/safe-push.mjs",
+    "pr:prepare": "node scripts/prepare-pr.mjs"
   }
 }
