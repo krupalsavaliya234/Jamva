@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: JAMVA Engineering Documentation
+    url: https://github.com/krupalsavaliya234/Jamva/tree/main/docs/engineering
+    about: Review branching, commit, testing, and review guidelines before opening an issue.

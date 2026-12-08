@@ -15,8 +15,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  quality-and-e2e:
-    name: Quality Checks & Playwright E2E
+  quality-test-and-e2e:
+    name: Quality, Tests & Playwright E2E
     runs-on: ubuntu-latest
 
     services:
@@ -50,6 +50,9 @@ jobs:
         with:
           node-version: 20
 
+      - name: Install root tooling dependencies
+        run: npm ci
+
       - name: Install backend dependencies
         working-directory: backend
         run: npm ci
@@ -60,6 +63,15 @@ jobs:
 
       - name: Verify isolated test database target
         run: node scripts/verify-test-db.mjs
+
+      - name: Run formatting verification
+        run: npm run format:check
+
+      - name: Run ESLint verification
+        run: npm run lint
+
+      - name: Run dependency security audit (high+)
+        run: npm run audit:check
 
       - name: Generate and validate Prisma schema
         working-directory: backend
@@ -80,11 +92,14 @@ jobs:
         working-directory: backend
         run: npm run prisma:seed:test
 
-      - name: Run formatting check
-        run: npm run format:check
+      - name: Run frontend unit and component tests
+        run: npm run test:frontend
 
-      - name: Run ESLint checks
-        run: npm run lint
+      - name: Run backend unit tests
+        run: npm run test:backend
+
+      - name: Run PostgreSQL integration tests
+        run: npm run test:integration
 
       - name: Build frontend
         run: npm run build:frontend

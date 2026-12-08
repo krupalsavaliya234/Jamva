@@ -16,7 +16,12 @@
     "prisma:migrate:dev": "prisma migrate dev",
     "prisma:migrate:deploy": "prisma migrate deploy",
     "prisma:seed:test": "node prisma/seed.test.js",
-    "prisma:studio": "prisma studio"
+    "prisma:studio": "prisma studio",
+    "test": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:all": "vitest run",
+    "test:watch": "vitest",
+    "audit:check": "npm audit --audit-level=high"
   },
   "dependencies": {
     "@prisma/client": "^6.2.1",
@@ -31,6 +36,8 @@
     "nodemon": "^3.1.9",
     "prettier": "^3.4.2",
     "prisma": "^6.2.1",
+    "supertest": "^7.0.0",
+    "vitest": "^3.0.4",
     "@eslint/js": "^9.17.0"
   }
 }

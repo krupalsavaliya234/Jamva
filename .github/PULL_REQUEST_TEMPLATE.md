@@ -1,30 +1,40 @@
 ## Summary
 
-<!-- Describe what this PR implements or fixes and link the approved task/doc. -->
+<!-- Concise summary of what this PR implements or fixes -->
 
-## Related Issue / Task Reference
+## Requirements Reference
 
-- Task / Doc:
+- Approved doc / issue reference:
 
-## Commit Summary
+## Files Changed
 
-- <!-- List Conventional Commits included in this branch -->
+<!-- High-level list of modified/added areas -->
 
-## Testing Results
+## Database / API Changes
+
+- Prisma schema / migrations: None (or describe)
+- API endpoints: None (or describe)
+
+## Tests Performed
 
 - [ ] `npm run format:check` passed
 - [ ] `npm run lint` passed
-- [ ] Unit / integration tests passed (if applicable)
+- [ ] `npm run test:frontend` (Vitest + RTL) passed
+- [ ] `npm run test:backend` (Vitest + Supertest) passed
+- [ ] `npm run test:integration` (PostgreSQL test DB) passed
 - [ ] `npm run build:frontend` passed
 - [ ] `npm run test:e2e` (Playwright) passed
 
-## Documentation Changes
+## Documentation Updated
 
-- [ ] Updated affected Markdown documentation (`README.md`, `docs/`, etc.)
+- [ ] Updated affected Markdown files (`README.md`, `docs/engineering/*`, etc.)
+
+## Known Issues
+
+- None
 
 ## Pre-Merge Checklist
 
-- [ ] Reviewed complete `git diff`
-- [ ] No `.env`, credentials, secrets, or build artifacts committed
-- [ ] Isolated test database used for any DB/E2E verification
-- [ ] Independent approval received and required CI checks passing (do not auto-merge)
+- [ ] Inspected full `git diff`
+- [ ] No `.env`, secrets, credentials, local DBs, or build artifacts committed
+- [ ] Independent human approval and passing CI checks verified (never auto-merge)

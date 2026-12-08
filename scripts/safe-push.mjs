@@ -41,6 +41,7 @@ function main() {
   console.log(`[safe-push] Running quality checks on branch "${branch}"...`);
   runNpm(['run', 'format:check']);
   runNpm(['run', 'lint']);
+  runNpm(['run', 'test']);
   runNpm(['run', 'build:frontend']);
   runNpm(['run', 'test:e2e']);
 

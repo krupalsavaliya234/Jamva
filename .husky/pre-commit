@@ -1,0 +1,3 @@
+node scripts/git-guard.mjs check-branch
+node scripts/git-guard.mjs check-staged
+npx lint-staged

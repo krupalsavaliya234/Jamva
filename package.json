@@ -12,10 +12,23 @@
     "format": "npm --prefix frontend run format && npm --prefix backend run format",
     "format:check": "npm --prefix frontend run format:check && npm --prefix backend run format:check",
     "prisma:generate": "npm --prefix backend run prisma:generate",
+    "test": "npm run test:frontend && npm run test:backend",
+    "test:frontend": "npm --prefix frontend run test",
+    "test:backend": "npm --prefix backend run test",
+    "test:integration": "npm --prefix backend run test:integration",
     "test:e2e": "npm --prefix frontend run test:e2e",
     "test:e2e:all": "npm --prefix frontend run test:e2e:all",
-    "hooks:install": "git config --local core.hooksPath .githooks",
+    "audit:check": "npm --prefix frontend audit --audit-level=high && npm --prefix backend audit --audit-level=high",
+    "prepare": "husky",
+    "hooks:install": "npx husky",
     "git:push": "node scripts/safe-push.mjs",
     "pr:prepare": "node scripts/prepare-pr.mjs"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.6.1",
+    "@commitlint/config-conventional": "^19.6.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.3.0",
+    "prettier": "^3.4.2"
   }
 }
