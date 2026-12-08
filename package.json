@@ -1,0 +1,16 @@
+{
+  "name": "jamva-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "JAMVA – Restaurant OS monorepo",
+  "scripts": {
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "start:backend": "npm --prefix backend run start",
+    "build:frontend": "npm --prefix frontend run build",
+    "lint": "npm --prefix frontend run lint && npm --prefix backend run lint",
+    "format": "npm --prefix frontend run format && npm --prefix backend run format",
+    "format:check": "npm --prefix frontend run format:check && npm --prefix backend run format:check",
+    "prisma:generate": "npm --prefix backend run prisma:generate"
+  }
+}
