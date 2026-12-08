@@ -5,7 +5,7 @@
 ## Long-Lived Branches
 
 - **`main`**: Production-ready, stable code only. Updated only via reviewed Pull Requests from `release/*` or `hotfix/*` (or approved `develop` promotions) after passing all local verification checks.
-- **`develop`**: Integration branch where completed `feature/*` and `bugfix/*` branches are merged via Pull Request after passing CI and review.
+- **`develop`**: Integration branch where completed `feature/*` and `bugfix/*` branches are merged via Pull Request after passing local verification checks and review.
 
 ## Short-Lived Branches
 
