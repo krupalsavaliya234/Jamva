@@ -18,6 +18,7 @@
     "test:integration": "npm --prefix backend run test:integration",
     "test:e2e": "npm --prefix frontend run test:e2e",
     "test:e2e:all": "npm --prefix frontend run test:e2e:all",
+    "verify:all": "npm run format:check && npm run lint && npm run test && npm run build:frontend && npm run test:e2e",
     "audit:check": "npm --prefix frontend audit --audit-level=high && npm --prefix backend audit --audit-level=high",
     "prepare": "husky",
     "hooks:install": "npx husky",

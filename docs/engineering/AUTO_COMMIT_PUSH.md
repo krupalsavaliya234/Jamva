@@ -33,4 +33,4 @@ If any check fails, the push is aborted. Authentication failures are reported di
 
 - If GitHub CLI (`gh`) is installed and authenticated, it prepares a PR against `main` (or target base) without auto-merging.
 - If `gh` is unavailable, it outputs the PR title, commit summary, and GitHub compare URL for manual submission.
-- Pull requests are **never** automatically merged; independent human approval and passing CI checks are mandatory.
+- Pull requests are **never** automatically merged; independent human approval and verified local test results are mandatory.

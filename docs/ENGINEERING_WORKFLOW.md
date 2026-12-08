@@ -1,6 +1,8 @@
 # JAMVA Engineering Workflow
 
-This document defines the mandatory Git, quality, testing, and CI/CD workflow for **JAMVA – Restaurant OS**.
+This document defines the mandatory local Git, quality, testing, and Pull Request workflow for **JAMVA – Restaurant OS**.
+
+> JAMVA intentionally does **not** use GitHub Actions or CI/CD pipelines. All quality, test, build, and Playwright E2E checks run locally through npm scripts and the Antigravity development workflow.
 
 ## 1. Development Lifecycle
 
@@ -45,7 +47,7 @@ npm run hooks:install
 - Use `npm run git:push` to run `format:check`, `lint`, `build:frontend`, and `test:e2e`, then push the current feature branch to `origin` without `--force`.
 - Never force-push, rewrite remote history, bypass branch protection, or delete remote branches automatically.
 - Use `npm run pr:prepare` to prepare a Pull Request using `.github/PULL_REQUEST_TEMPLATE.md` (creates a PR if `gh` CLI is authenticated, or outputs the compare URL and PR details without auto-merging).
-- Pull requests require independent approval and passing CI checks before merging.
+- Pull requests require independent human approval and passing local verification checks before merging.
 
 ## 4. Playwright E2E Testing
 
@@ -81,12 +83,14 @@ Commands:
 - Configure `TEST_DATABASE_URL` pointing to an isolated database ending with `_test` (e.g., `jamva_test`, see `backend/.env.test.example`).
 - `scripts/verify-test-db.mjs` and `backend/prisma/seed.test.js` enforce that target DB names end with `_test` or equal `jamva_test`.
 
-## 6. CI/CD Pipeline
+## 6. Local Verification & Failure Artifacts
 
-`.github/workflows/ci.yml` runs on all pull requests to `main`/`develop` and on pushes/merges to `main`/`develop`:
+All checks run locally via `npm run verify:all` (or `npm run git:push` before pushing a feature branch):
 
-- Starts a PostgreSQL 15 test service (`jamva_test`)
-- Validates & generates Prisma client, applies migrations (when present), and runs test seeding
-- Runs Prettier, ESLint, frontend production build, and Playwright E2E tests
-- Uploads Playwright HTML reports and failure artifacts
-- Does **not** perform automatic production deployment
+- Prettier (`npm run format:check`) and ESLint (`npm run lint`)
+- Frontend unit/component tests (`npm run test:frontend`) and backend unit tests (`npm run test:backend`)
+- Isolated PostgreSQL integration tests (`npm run test:integration` when `TEST_DATABASE_URL` is configured)
+- Frontend production build (`npm run build:frontend`)
+- Playwright E2E tests (`npm run test:e2e`)
+
+Local reports and failure diagnostics are saved under `frontend/playwright-report/` and `frontend/test-results/` (screenshots, traces, and videos on failure). Automatic production deployment is not configured.

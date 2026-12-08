@@ -37,4 +37,5 @@
 
 - [ ] Inspected full `git diff`
 - [ ] No `.env`, secrets, credentials, local DBs, or build artifacts committed
-- [ ] Independent human approval and passing CI checks verified (never auto-merge)
+- [ ] All local quality, unit/integration, build, and Playwright E2E checks passed
+- [ ] Independent human approval verified (never auto-merge)

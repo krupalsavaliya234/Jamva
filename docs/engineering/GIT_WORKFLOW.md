@@ -19,9 +19,11 @@ This document defines the daily Git workflow for **JAMVA – Restaurant OS**.
 5. Run formatting and lint checks (`npm run format:check`, `npm run lint`).
 6. Run frontend and backend unit/integration tests (`npm test`, `npm run test:integration`).
 7. Run build checks (`npm run build:frontend`).
-8. Run relevant Playwright E2E tests (`npm run test:e2e`).
+8. Run relevant Playwright E2E tests (`npm run test:e2e`, or run everything via `npm run verify:all`).
 9. Review full `git diff` and stage only task-related files.
 10. Commit with a Conventional Commit message.
+
+> Note: JAMVA executes all checks locally via npm scripts and the Antigravity workflow (no GitHub Actions or CI/CD pipelines are used).
 
 ## Local Enforcement
 

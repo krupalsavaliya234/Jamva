@@ -17,6 +17,6 @@ All changes targeting `develop` or `main` must go through a Pull Request using `
 
 ## Merge Rules
 
-- Require passing GitHub Actions CI checks.
+- Require verified local quality, unit/integration, build, and Playwright E2E check results in the PR description (no GitHub Actions/CI pipelines are used).
 - Require independent human approval (`CODEOWNERS` defined in `.github/CODEOWNERS`).
 - Never bypass branch protection or auto-merge without approval.

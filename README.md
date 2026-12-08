@@ -95,6 +95,7 @@ From the repository root:
 - `npm run prisma:generate` — Generate Prisma Client in `backend/`
 - `npm run test:e2e` — Run Playwright E2E tests (Chromium Desktop, Tablet, Mobile)
 - `npm run test:e2e:all` — Run all Playwright browser projects
+- `npm run verify:all` — Run all local quality, unit, build, and Playwright E2E checks
 - `npm run test` — Run frontend and backend unit tests (`Vitest`)
 - `npm run test:frontend` — Run frontend component tests (`Vitest` + React Testing Library)
 - `npm run test:backend` — Run backend unit/API tests (`Vitest` + Supertest)
@@ -108,13 +109,15 @@ From `backend/`:
 
 - `npm run prisma:validate` — Validate `prisma/schema.prisma`
 - `npm run prisma:migrate:dev` — Run Prisma migrations against PostgreSQL
-- `npm run prisma:migrate:deploy` — Apply Prisma migrations in CI/test environments
+- `npm run prisma:migrate:deploy` — Apply Prisma migrations in non-interactive test environments
 - `npm run prisma:seed:test` — Verify & seed isolated `*_test` database
 - `npm run prisma:studio` — Open Prisma Studio
 
 ## Engineering Workflow & Testing
 
-See [docs/ENGINEERING_WORKFLOW.md](docs/ENGINEERING_WORKFLOW.md) and the full engineering documentation suite under `docs/engineering/`:
+JAMVA runs all quality, unit, PostgreSQL integration, build, and Playwright E2E checks **locally** via npm scripts and the Antigravity workflow (no GitHub Actions or CI/CD pipelines are used).
+
+See [docs/ENGINEERING_WORKFLOW.md](docs/ENGINEERING_WORKFLOW.md) and the engineering documentation under `docs/engineering/`:
 
 - [Git Workflow](docs/engineering/GIT_WORKFLOW.md)
 - [Branching Strategy](docs/engineering/BRANCHING_STRATEGY.md)
@@ -122,6 +125,5 @@ See [docs/ENGINEERING_WORKFLOW.md](docs/ENGINEERING_WORKFLOW.md) and the full en
 - [Code Review Guidelines](docs/engineering/CODE_REVIEW_GUIDELINES.md)
 - [Testing Strategy](docs/engineering/TESTING_STRATEGY.md)
 - [E2E Testing & Future Scenarios](docs/engineering/E2E_TESTING.md)
-- [CI/CD Workflow](docs/engineering/CI_CD_WORKFLOW.md)
 - [Release Management](docs/engineering/RELEASE_MANAGEMENT.md)
 - [Definition of Done](docs/engineering/DEFINITION_OF_DONE.md)
