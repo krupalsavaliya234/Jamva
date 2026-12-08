@@ -1,0 +1,113 @@
+name: JAMVA CI & E2E
+
+on:
+  pull_request:
+    branches:
+      - main
+      - develop
+  push:
+    branches:
+      - main
+      - develop
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-and-e2e:
+    name: Quality Checks & Playwright E2E
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: jamva_user
+          POSTGRES_PASSWORD: jamva_dev_password
+          POSTGRES_DB: jamva_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U jamva_user -d jamva_test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    env:
+      NODE_ENV: test
+      PORT: 5000
+      CORS_ORIGIN: http://localhost:5173
+      DATABASE_URL: postgresql://jamva_user:jamva_dev_password@localhost:5432/jamva_test?schema=public
+      TEST_DATABASE_URL: postgresql://jamva_user:jamva_dev_password@localhost:5432/jamva_test?schema=public
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Verify isolated test database target
+        run: node scripts/verify-test-db.mjs
+
+      - name: Generate and validate Prisma schema
+        working-directory: backend
+        run: |
+          npx prisma validate
+          npx prisma generate
+
+      - name: Apply test database migrations
+        working-directory: backend
+        run: |
+          if [ -d "prisma/migrations" ] && [ "$(ls -A prisma/migrations)" ]; then
+            npx prisma migrate deploy
+          else
+            echo "No Prisma migrations present yet; skipping migrate deploy."
+          fi
+
+      - name: Seed test database
+        working-directory: backend
+        run: npm run prisma:seed:test
+
+      - name: Run formatting check
+        run: npm run format:check
+
+      - name: Run ESLint checks
+        run: npm run lint
+
+      - name: Build frontend
+        run: npm run build:frontend
+
+      - name: Install Playwright Chromium browser
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E tests (Desktop, Tablet, Mobile)
+        run: npm run test:e2e
+
+      - name: Upload Playwright HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: frontend/playwright-report/
+          retention-days: 14
+
+      - name: Upload Playwright failure artifacts
+        if: always() && failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-results
+          path: frontend/test-results/
+          retention-days: 14

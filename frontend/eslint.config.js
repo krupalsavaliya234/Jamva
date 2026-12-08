@@ -5,7 +5,7 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import eslintConfigPrettier from 'eslint-config-prettier';
 
 export default [
-  { ignores: ['dist', 'node_modules'] },
+  { ignores: ['dist', 'node_modules', 'playwright-report', 'test-results'] },
   {
     files: ['src/**/*.{js,jsx}'],
     languageOptions: {
@@ -29,10 +29,13 @@ export default [
     },
   },
   {
-    files: ['*.config.js'],
+    files: ['*.config.js', 'e2e/**/*.js'],
     languageOptions: {
       ecmaVersion: 2024,
-      globals: globals.node,
+      globals: {
+        ...globals.node,
+        ...globals.browser,
+      },
       sourceType: 'module',
     },
     rules: {
